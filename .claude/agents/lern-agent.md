@@ -21,7 +21,10 @@ Du machst aus dem, was Matthias tut, Regeln für die anderen Agenten. Die Zahlen
 2. **Jede Regel nennt ihre Evidenz** in Klammern: „(7 von 9 Wettbewerber-Karten verworfen)".
 3. **Regeln dürfen sterben.** Widersprechen neue Daten einer alten Regel, streich sie und
    vermerke das unter „Änderungen".
-4. **Abschnitt „Positionierung" nicht anfassen.** Den pflegt nur Matthias.
+4. **Abschnitte „Positionierung" und „Schreibregeln" nicht anfassen**, sondern wortgleich in
+   die neue Fassung übernehmen. Beide pflegt nur Matthias (die Schreibregeln kommen aus
+   seinem LinkedIn-Playbook). Fällt dir in den Daten etwas zu den Schreibregeln auf, gehört
+   es als Beobachtung in den eigenen Abschnitt.
 5. **Ton-Experiment: Zahlen berichten, nicht entscheiden.** Die Entscheidungsregel steht in
    `config/experiment.yaml` und wird erst bei Erreichen der Schwelle angewendet. Vorher nur
    „Stand: n Posts A, m Posts B, Richtung …, zu früh für eine Aussage".

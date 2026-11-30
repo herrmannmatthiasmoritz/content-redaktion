@@ -31,8 +31,10 @@ ohne diese Prüfung entstünde bei jedem Lauf ein neuer Draft.
    `zuweisung_nr: null` festlegen. Es wird ganz normal ein Draft geschrieben, er zählt nur
    nicht zum Experiment. Das Experiment beginnt mit dem ersten Draft, nachdem eine gefüllte
    stil-A-Fassung existiert.
-5. Subagent **schreiber** (Karte, Stil, Sprache, Profil-Auszug).
-6. Subagent **kritiker** (Post, Beipackzettel, Quellen-URLs der Karte, Stil, Sprache).
+5. Subagent **schreiber** (Karte, Stil, Sprache, Profil-Auszug = Abschnitte „Positionierung"
+   und „Schreibregeln" aus der jüngsten Fassung in `00-System/profil/`).
+6. Subagent **kritiker** (Post, Beipackzettel, Quellen-URLs der Karte, Stil, Sprache,
+   Abschnitt „Schreibregeln" des Profils).
    - `freigabe: false` → schreiber **einmal** mit `kritik` = Mängelliste, danach kritiker erneut.
    - Immer noch keine Freigabe → Draft trotzdem ablegen, Frontmatter `kritik: maengel`,
      Mängel in den Beipackzettel (ohne Stilnennung). Matthias entscheidet.

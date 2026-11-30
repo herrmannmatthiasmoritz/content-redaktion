@@ -35,8 +35,10 @@ Hypothesen getestet werden, nicht immer dieselbe.
    - **Überraschung:** Widerspricht es dem, was die Zielgruppe erwartet oder überall liest?
    - **Entscheidungsnähe:** Hilft es jemandem, eine echte Entscheidung zu treffen (investieren,
      pilotieren, skalieren, stoppen)?
-   - **Eigener Winkel:** Hat Matthias dazu eine eigene, belegbare Perspektive (Pilot→Serie,
-     AM-Industrialisierung, AI-Adoption in der Fertigung, AI-Führung)?
+   - **Eigener Winkel:** Hat Matthias dazu eine eigene, belegbare Perspektive? Maßstab ist der
+     Abschnitt „Positionierung" im Profil — Kern: die erste Meile industrieller AI, also wie
+     man früh (Idee, POC, Pilot) prüft, ob eine AI-Idee Wert schafft, mit Serienerfahrung
+     als Beleg; dazu AM-Industrialisierung, AI-Adoption in der Fertigung, AI-Führung.
    - **Seltenheit:** Bringen das nicht schon alle? Eine Meldung, die auf jedem Fachportal
      steht, ist selten interessant, egal wie wichtig.
 
@@ -80,7 +82,7 @@ Karte soll auf seine Positionierung einzahlen.
 - **Keine Dublettenprüfung gegen die Nachrichtenthemen.**
 - **Score anders lesen:**
   - 5 = Zusammenhang sauber belegt, Kette der Bausteine nachvollziehbar, und der Bezug zu
-    Pilot→Serie oder AI in der Fertigung trägt
+    Proof of Value, zum Weg in die Serie oder zu AI in der Fertigung trägt
   - 3 = belegt und verständlich, aber nur Aufzählung statt Zusammenhang, oder ohne Bezug zur
     Positionierung
   - 1 = Quellenlage dünn oder nur Hype-Artikel
@@ -92,7 +94,7 @@ Karte soll auf seine Positionierung einzahlen.
   dem Cockpit). Inhalt, Deutsch, drei kurze Zeilen:
   1. `Positionierung: <ein Satz>`. Den Satz aus dem `lernpfad`-Eintrag als Ausgangspunkt
      nehmen und an die Fakten anpassen. Er verbindet den Zusammenhang mit Matthias' Thema
-     (Pilot→Serie, Industrialisierung, Freigabe, Rückverfolgbarkeit).
+     (erste Meile / Proof of Value, Weg in die Serie, Freigabe, Rückverfolgbarkeit).
   2. `Analogie-Vorschlag: <eine Analogie>` aus Fertigung, Werkstatt oder Alltag, die den
      **Zusammenhang** abbildet, nicht nur einen Begriff, mit einem Halbsatz, wo sie hinkt.
   3. `Anschluss: <vorherige oder nächste Leitfrage im Lernpfad>`.
