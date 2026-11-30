@@ -32,7 +32,9 @@ quellen_geprueft: 3
 
 ## Beipackzettel
 
+Kernaussage: <ein Satz>
 <2–4 Zeilen Deutsch: welche Quelle trägt welche Aussage.>
+Erster Kommentar: <Quellen-URL(s) für den ersten Kommentar — Links stehen nie im Post>
 Prüfvermerk: <vermerk des Kritikers>
 ```
 
