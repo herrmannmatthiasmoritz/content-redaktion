@@ -13,10 +13,11 @@ standard_zeitfenster:
   patent: 90 Tage
   debatte: 30 Tage
 
-# Parallelbetrieb mit den alten Recherche-Aufgaben (Phase 1). Solange true, hängt der
-# Redaktionslauf an jeden Dateinamen " (Redaktion)" an, damit alte und neue Karten im
-# Cockpit nebeneinander stehen. Auf false setzen, sobald die alten Aufgaben pausiert sind.
-parallelbetrieb: true
+# Parallelbetrieb mit den alten Recherche-Aufgaben (Phase 1) ist beendet: Die alten
+# Recherche-Aufgaben sind seit 17.12.2026 pausiert. Bei false legt der Redaktionslauf die
+# Dateien unter dem bisherigen Namen ohne Zusatz " (Redaktion)" ab, das Cockpit kennt ihn.
+# Nur wieder auf true setzen, falls die alten Aufgaben erneut parallel laufen.
+parallelbetrieb: false
 
 themen:
   - id: ai-usecases-fertigung
