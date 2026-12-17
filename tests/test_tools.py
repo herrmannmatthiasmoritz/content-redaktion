@@ -98,6 +98,22 @@ class Metriken(unittest.TestCase):
         self.assertEqual(b["engagement_rate"]["n"], 1)
         self.assertEqual(b["engagement_rate"]["median"], 0.05)
 
+    def test_visual_wird_je_ton_gezaehlt_und_getrennt_ausgewertet(self):
+        k = {"impressionen": 100, "kommentare": 0, "reposts": 0}
+        r = metriken.auswerten({
+            "posts": [{"id": i, "draft": "x", "veroeffentlicht": "x"} for i in ("a", "b", "c")],
+            "kennzahlen": [dict(k, id="a", reaktionen=10, visual="ja"),
+                           dict(k, id="b", reaktionen=2, visual="nein"),
+                           dict(k, id="c", reaktionen=4)],
+            "toene": [{"id": "a", "ton": "A", "experiment": True},
+                      {"id": "b", "ton": "A", "experiment": True},
+                      {"id": "c", "ton": "B", "experiment": True}],
+        })
+        self.assertEqual(r["ton_vergleich"]["A"]["mit_visual"], 1)
+        self.assertEqual(r["ton_vergleich"]["B"]["mit_visual"], 0)
+        self.assertEqual(r["wirkung_je_visual"]["mit"], {"n": 1, "median": 0.1, "min": 0.1, "max": 0.1})
+        self.assertEqual(r["wirkung_je_visual"]["ohne"]["n"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

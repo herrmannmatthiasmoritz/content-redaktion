@@ -10,6 +10,7 @@ Mo  Redaktionslauf   lern-agent → rechercheur ×5 (parallel) → redakteur →
     Cockpit          Matthias: Nehmen / Weg / Draft anfordern
                      ↓
 2×/Tag Draftlauf     ton_zuweisung.py → schreiber ⇄ kritiker → 02-Drafts
+                     auf Anforderung: grafiker ⇄ kritiker → render.js → Infografik (PNG)
                      ↓
     LinkedIn         Matthias postet, erfasst Fassung + nach 7 Tagen Kennzahlen
                      ↓
@@ -20,15 +21,29 @@ Mo  Redaktionslauf   lern-agent → rechercheur ×5 (parallel) → redakteur →
 
 | Pfad | Inhalt |
 |---|---|
-| `.claude/agents/` | 6 Subagenten — bekommen Text, geben Text zurück, kein Drive-Zugriff |
+| `.claude/agents/` | 7 Subagenten — bekommen Text, geben Text zurück, kein Drive-Zugriff |
 | `.claude/skills/themen-recherche/` | Recherche-Skill (übernommen, Speicherort angepasst) |
 | `runs/` | Ablauf je geplanter Aufgabe — die Hauptsession macht alle Drive-Zugriffe |
 | `config/` | Themen, Drive-IDs, Regeln des Ton-Experiments |
 | `formate/` | Dateiformate = Verträge mit dem Cockpit |
-| `tools/` | Code statt Modell: Ton-Zuweisung, Kennzahlen, LinkedIn-Formatter |
-| `tests/` | `python3 -m unittest discover -s tests` · `node tools/linkedin-format/linkedin-format.test.js` |
+| `tools/` | Code statt Modell: Ton-Zuweisung, Kennzahlen, LinkedIn-Formatter, Infografik-Renderer (`tools/visual/`) |
+| `tests/` | `python3 -m unittest discover -s tests` · `node tools/linkedin-format/linkedin-format.test.js` · `node tools/visual/visual.test.js` |
 | `vault-seed/` | Startinhalt von `00-System` (schon in Drive angelegt am 23.11.2026) |
 | `docs/cockpit-umbau.md` | geplante Änderungen am Cockpit-Artefakt |
+
+## Infografiken
+
+Nur auf Anforderung aus dem Cockpit (Knopf „Infografik anfordern", Cockpit-Umbau Punkt 6),
+nie automatisch. Der Subagent `grafiker` liefert Text und Werte als JSON, `tools/visual/`
+zeichnet: Kennzahl, Balken, Gegenüberstellung, Ablauf, Matrix, je 1080×1350 px. Jede Zahl im
+Bild braucht einen Beleg, sonst lehnt der Code ab. Keine KI-Bilder (Playbook G9).
+
+```bash
+node tools/visual/render.js tests/fixtures/visual/balken.json tests/out/visual/balken
+```
+
+Farben, Schrift und Fußzeile: `config/visual.json`. PNG braucht Playwright mit Chromium in der
+Umgebung; fehlt es, legt der Lauf nur die Spezifikation ab und das Cockpit zeigt sie selbst an.
 
 ## Lokal arbeiten: echte Daten ohne Drive-Connector
 

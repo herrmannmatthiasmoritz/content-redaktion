@@ -1,0 +1,23 @@
+{
+  "typ": "balken",
+  "sprache": "en",
+  "kicker": "Additive manufacturing",
+  "titel": "Where AM parts fail in qualification",
+  "untertitel": "Share of failed qualification runs by cause, n = 120 runs",
+  "daten": {
+    "einheit": "%",
+    "werte": [
+      {"label": "Porosity", "wert": 38, "hervorheben": true},
+      {"label": "Dimensional accuracy", "wert": 27},
+      {"label": "Surface finish", "wert": 19},
+      {"label": "Powder contamination", "wert": 11},
+      {"label": "Other", "wert": 5}
+    ]
+  },
+  "quelle": "Example institute, study 2026",
+  "alt_text": "Bar chart of failed qualification runs by cause across 120 runs: porosity 38 percent, dimensional accuracy 27, surface finish 19, powder contamination 11, other 5.",
+  "belege": [
+    {"zahl": "120", "quelle": "https://example.com/studie", "fundstelle": "120 qualification runs"},
+    {"zahl": "38 %, 27 %, 19 %, 11 %, 5 %", "quelle": "https://example.com/studie", "fundstelle": "Table 3"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Gestaltung der Infografiken. Matthias passt Farben, Schrift und Fußzeile an. Kein Ton, keine Inhalte.",
+  "breite": 1080,
+  "hoehe": 1350,
+  "schrift": "Inter, 'Helvetica Neue', Arial, sans-serif",
+  "farben": {
+    "hintergrund": "#F6F4EF",
+    "text": "#16181D",
+    "gedaempft": "#6A6E76",
+    "linie": "#D9D5CC",
+    "akzent": "#D9480F",
+    "balken": "#BDB8AD",
+    "flaeche": "#FFFFFF"
+  },
+  "fusszeile": ""
+}

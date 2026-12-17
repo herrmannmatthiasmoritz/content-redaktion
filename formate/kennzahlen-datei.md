@@ -12,10 +12,15 @@ impressionen: 2140
 reaktionen: 38
 kommentare: 6
 reposts: 2
+visual: ja
 ---
 
 Notizen (optional): auffällige Kommentare, wer reagiert hat, Kontext.
 ```
+
+`visual` (optional): `ja`, wenn der Post mit Infografik veröffentlicht wurde. Ein Bild wirkt
+stärker als der Ton; `tools/metriken.py` zählt deshalb Posts mit Visual je Ton und rechnet die
+Wirkung mit und ohne Visual getrennt aus.
 
 `tools/metriken.py` liest nur das Frontmatter. Fehlt ein Wert, wird der Post für diese
 Kennzahl übersprungen, nicht mit 0 gerechnet.

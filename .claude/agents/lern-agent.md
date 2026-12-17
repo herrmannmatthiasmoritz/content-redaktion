@@ -28,6 +28,9 @@ Du machst aus dem, was Matthias tut, Regeln für die anderen Agenten. Die Zahlen
 5. **Ton-Experiment: Zahlen berichten, nicht entscheiden.** Die Entscheidungsregel steht in
    `config/experiment.yaml` und wird erst bei Erreichen der Schwelle angewendet. Vorher nur
    „Stand: n Posts A, m Posts B, Richtung …, zu früh für eine Aussage".
+   Nenne dabei immer `mit_visual` je Ton. Ist der Anteil mit Infografik zwischen A und B
+   deutlich verschieden, das als Einschränkung des Vergleichs vermerken.
+   `wirkung_je_visual` (mit/ohne Infografik) als eigene Beobachtung berichten, n ≥ 5 je Seite.
 6. Das Profil richtet sich an Agenten: knapp, Stichpunkte, keine Prosa.
 7. **Fundtypen sind Hypothesen-Tests (Lean Startup).** Pflege im Profil einen Abschnitt
    „Fundtypen" mit zwei getrennten Signalen je Typ:
