@@ -5,7 +5,8 @@ Stempel für diesen Lauf: aktuelle UTC-Zeit als `YYYYMMDDTHHMMSS`, Datum als `YY
 
 ## 1. Einlesen (Hauptsession)
 
-1. `config/themen.yaml` lesen, nur `aktiv: true`.
+1. `config/themen.yaml` lesen, nur `aktiv: true`. Je Thema auch das Feld `hinweis` merken,
+   falls gesetzt: Es ist eine harte Auflage an Rechercheur und Redakteur (Schritt 3 und 4).
 2. Jüngstes Redaktionsprofil aus `00-System/profil/` (höchster Stempel im Dateinamen).
 3. `00-System/quellen.md`.
 4. Kurationszustand aus dem Cockpit:
@@ -42,7 +43,9 @@ Ab hier gilt das **neue** Profil.
 Für jedes aktive Thema **gleichzeitig** einen Subagenten **rechercheur** starten (alle
 Task-Aufrufe in einer Nachricht). Mitgeben: Thema, Fokus, `zeitfenster` (Standard aus
 `standard_zeitfenster`, überschrieben durch ein `zeitfenster:` am Thema), Quellenlisten,
-Profil-Auszug, `bereits_gesehen` dieses Themas.
+Profil-Auszug, `bereits_gesehen` dieses Themas, und `hinweis`, falls das Thema einen trägt —
+**wörtlich** aus `config/themen.yaml`, nicht gekürzt oder umformuliert. Ohne `hinweis` das Feld
+weglassen.
 
 Themen mit `art: lernstoff` zusätzlich:
 - `art`, `zeitraum` und `lernpfad` aus `config/themen.yaml`
@@ -55,11 +58,17 @@ Schlägt ein Rechercheur fehl: einmal neu starten, dann ohne dieses Thema weiter
 ## 4. Redaktion
 
 Subagent **redakteur** mit allen Reports, Profil, Positionierung, letzten 8 Post-Themen.
-Jeden Report mit seiner `thema_id` und `art` (falls gesetzt) kennzeichnen, damit der
-Redakteur Erklärstücke (`art: lernstoff`) nach seinen Sonderregeln behandelt.
+Jeden Report mit seiner `thema_id`, `art` (falls gesetzt) und `hinweis` (falls gesetzt,
+wörtlich) kennzeichnen, damit der Redakteur Erklärstücke (`art: lernstoff`) nach seinen
+Sonderregeln behandelt und die Auflagen je Thema einhält.
 Vor dem Anlegen prüfen: Jede Datei hat eine Zeile `Typ:` und einen Abschnitt `## Warum jetzt`
 mit `Hypothese:` und `Winkel:`. Fehlt etwas → Redakteur einmal erneut fragen, sonst so
 ablegen und im Protokoll vermerken.
+Hat ein Thema einen `hinweis`: seine Datei und jede Datei, in die Funde aus seinem Report
+gewandert sind (Dubletten, `[muster]`), dagegen prüfen (Fakten, `Hypothese:`, `Winkel:`).
+Verstößt sie dagegen → Redakteur einmal erneut fragen, mit dem Verstoß benannt. Verstößt
+auch die zweite Fassung → **nicht anlegen**, im Protokoll vermerken. Eine Auflage geht vor
+einer vollständigen Woche.
 Antwort ist ein JSON-Array. Für jeden Eintrag mit `inhalt`:
 - Steht in `config/themen.yaml` `parallelbetrieb: true`: vor `.md` den Zusatz ` (Redaktion)`
   einfügen, z. B. `2026-11-30 AI Trends Mittelstand (Redaktion).md`. Sonst gleichnamige
@@ -71,6 +80,7 @@ Antwort ist ein JSON-Array. Für jeden Eintrag mit `inhalt`:
 ## 5. Abschluss
 
 - Protokoll `00-System/protokolle/redaktionslauf-<stempel>.md`: Themen, Funde je Thema und Typ,
-  verworfene Dubletten, angelegte Dateien, Profiländerungen, Fehler.
+  verworfene Dubletten, angelegte Dateien, Profiländerungen, Fehler, je Thema mit `hinweis`
+  ob er mitgegeben wurde und ob eine Datei wegen Verstoß nachgefragt oder nicht angelegt wurde.
 - Letzte Ausgabe, eine Zeile: `Redaktionslauf <datum>: <n> Dateien, Typen: <typ×anzahl, …>, beste Karte: <thema> (Score <s>).`
 - **Keine Datei per Chat schicken.**
