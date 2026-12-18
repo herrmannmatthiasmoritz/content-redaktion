@@ -1,0 +1,19 @@
+{
+  "typ": "matrix",
+  "sprache": "en",
+  "titel": "Which AI use cases survive the step to series?",
+  "daten": {
+    "x": {"links": "Little process data", "rechts": "Rich process data"},
+    "y": {"unten": "Low cost of error", "oben": "High cost of error"},
+    "felder": {
+      "oben_links": "Wait: build the data first",
+      "oben_rechts": "Worth it, with a human in the loop",
+      "unten_links": "Quick experiments, little value",
+      "unten_rechts": "Start here: fast proof of value"
+    },
+    "hervorheben": "unten_rechts"
+  },
+  "quelle": "own framing, not a measurement",
+  "alt_text": "Two-by-two matrix of AI use cases by available process data and cost of error. Rich data with low cost of error is marked as the place to start for a fast proof of value.",
+  "belege": []
+}

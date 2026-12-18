@@ -1,7 +1,8 @@
 # Cockpit-Umbau (Artefakt „Content-Kuration")
 
 **Stand 23.11.2026:** Punkte 1–3 umgesetzt (plus Marke „Redaktion" für den Parallelbetrieb).
-Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist).
+Offen: 4 (Kennzahlen), 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist) und
+6 (Infografik anfordern, seit 17.12.2026).
 
 Gezielte Änderungen, keine Neufassung. **Vorher das Cockpit überall schließen**: Das Cockpit
 publiziert bei jedem Klick seine geladene Fassung neu. Ist es offen, während der Umbau
@@ -49,7 +50,26 @@ In `statusSetzen()` und `rohUebernehmen()` zusätzlich eine Datei
 zeitpunkt). Grund: Der Kurationszustand liegt nur im Artefakt; ein Lauf, der das Artefakt
 nicht lesen kann, sieht sonst keine Klicks.
 
+## 6. Infografik anfordern
+
+Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht"):
+
+- Knopf „Infografik anfordern" mit Auswahl `Automatisch | Kennzahl | Balken |
+  Gegenüberstellung | Ablauf | Matrix` (Standard Automatisch) und einem optionalen
+  Textfeld „Wunsch". Sichern legt `02-Drafts/visual-anforderung-<id>.md` nach
+  `formate/visual-datei.md` an (gleiche Bauart wie `anforderungstext()`, Karte als JSON).
+- Anzeige: jüngste `<id>-visual-*.md` lesen. `bild:` nennt das PNG in 02-Drafts → anzeigen,
+  dazu „PNG herunterladen" und „Alt-Text kopieren". Ist `bild: fehlt`,
+  `tools/visual/visual.js` als eigenen `<script>`-Block einbinden (setzt
+  `globalThis.visualHtml`) und die Spezifikation aus dem JSON-Block in einem `<iframe srcdoc>`
+  in 1080×1350 anzeigen, skaliert.
+- `kritik: maengel` oder `fehlgeschlagen` sichtbar machen (wie beim Draft), Beipackzettel
+  aufklappbar.
+- Kennzahlen-Eingabe (Punkt 4): Feld `visual` vorbelegen mit `ja`, wenn eine Infografik zu
+  der id existiert; Matthias kann es auf `nein` setzen, wenn er sie nicht gepostet hat.
+
 ## Nicht ändern
 
 - Den Ton eines Drafts **nie** anzeigen. Er steht ohnehin nicht im Draft.
-- Bestehende Dateinamen-Konventionen (`anforderung-`, `-draft.md`, `-veroeffentlicht-`).
+- Bestehende Dateinamen-Konventionen (`anforderung-`, `-draft.md`, `-veroeffentlicht-`,
+  `visual-anforderung-`, `-visual-`).

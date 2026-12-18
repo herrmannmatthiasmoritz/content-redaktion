@@ -1,0 +1,17 @@
+{
+  "typ": "gegenueberstellung",
+  "sprache": "en",
+  "titel": "What a pilot proves vs. what series production needs",
+  "daten": {
+    "spalten": ["Pilot", "Series"],
+    "zeilen": [
+      {"label": "Data", "links": "One curated dataset", "rechts": "Every shift, every machine, drifting"},
+      {"label": "Owner", "links": "Innovation team", "rechts": "Plant operations"},
+      {"label": "Success", "links": "Model accuracy", "rechts": "Scrap, uptime, cost per part"}
+    ],
+    "fazit": "The first mile decides whether the last mile is possible."
+  },
+  "quelle": "own framing, not a measurement",
+  "alt_text": "Comparison of a pilot and series production for industrial AI across data, ownership and success criteria. Pilots prove accuracy on curated data; series needs robust data, plant ownership and cost metrics.",
+  "belege": []
+}
