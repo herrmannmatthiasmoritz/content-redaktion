@@ -1,8 +1,8 @@
 # Cockpit-Umbau (Artefakt „Content-Kuration")
 
-**Stand 23.11.2026:** Punkte 1–3 umgesetzt (plus Marke „Redaktion" für den Parallelbetrieb).
-Offen: 4 (Kennzahlen), 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist) und
-6 (Infografik anfordern, seit 17.12.2026).
+**Stand 18.12.2026:** Punkte 1–3, 6 und 7 umgesetzt (plus Marke „Redaktion" für den
+Parallelbetrieb). Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das
+Artefakt lesbar ist).
 
 Gezielte Änderungen, keine Neufassung. **Vorher das Cockpit überall schließen**: Das Cockpit
 publiziert bei jedem Klick seine geladene Fassung neu. Ist es offen, während der Umbau
@@ -67,6 +67,17 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
   aufklappbar.
 - Kennzahlen-Eingabe (Punkt 4): Feld `visual` vorbelegen mit `ja`, wenn eine Infografik zu
   der id existiert; Matthias kann es auf `nein` setzen, wenn er sie nicht gepostet hat.
+
+## 7. Erster Kommentar kopieren (seit 18.12.2026)
+
+Der Draft trägt am Ende den Abschnitt `## Erster Kommentar` (`formate/draft-datei.md`).
+
+- `zerlegeDraft()` liefert zusätzlich `kommentar`; der Beipackzettel endet vor dem Abschnitt.
+  Fehlt er (Drafts vor dem 18.12.), die Zeile `Erster Kommentar:` aus dem Beipackzettel nehmen
+  und daraus `Sources:` plus eine URL je Zeile machen.
+- `renderEntwurf()`: unter dem Post ein Block mit Marke „Erster Kommentar", Text wie der Post
+  (pre-wrap) und Knopf „Kommentar kopieren" →
+  `navigator.clipboard.writeText(linkedinFormat(kommentar))` (macht aus `- ` ein `• `).
 
 ## Nicht ändern
 

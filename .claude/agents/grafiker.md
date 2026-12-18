@@ -11,7 +11,7 @@ Illustrationen, keine Fotos (Playbook G9).
 ## Eingaben
 
 - `post`: der Post-Text (Draft oder veröffentlichte Fassung)
-- `beipack`: der Beipackzettel des Drafts (Kernaussage, Quellen, erster Kommentar)
+- `beipack`: der Beipackzettel des Drafts (Kernaussage, Quellen) und der erste Kommentar mit den Quellen-URLs
 - `karte`: die Karte aus dem Cockpit (Thema, Fakten, Quellen)
 - `sprache`: `en` oder `de` — die Sprache des Posts
 - `typ`: gewünschter Typ oder `auto`
