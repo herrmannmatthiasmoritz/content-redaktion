@@ -1,7 +1,7 @@
 # content-redaktion
 
 Multiagenten-System für Matthias' LinkedIn-Pipeline. Spezifikation:
-Projekt „AI - Agenten" → `agent-02-content-redaktion-spec.md`. Regeln für alle Läufe:
+[`docs/agent-02-content-redaktion-spec.md`](docs/agent-02-content-redaktion-spec.md). Regeln für alle Läufe:
 [`CLAUDE.md`](CLAUDE.md).
 
 ```
@@ -28,6 +28,7 @@ Mo  Redaktionslauf   lern-agent → rechercheur ×5 (parallel) → redakteur →
 | `tools/` | Code statt Modell: Ton-Zuweisung, Kennzahlen, LinkedIn-Formatter |
 | `tests/` | `python3 -m unittest discover -s tests` · `node tools/linkedin-format/linkedin-format.test.js` |
 | `vault-seed/` | Startinhalt von `00-System` (schon in Drive angelegt am 23.11.2026) |
+| `docs/agent-02-content-redaktion-spec.md` | Spezifikation: Zielbild, Ablage, Ton-Experiment, Phasen, offene Punkte |
 | `docs/cockpit-umbau.md` | geplante Änderungen am Cockpit-Artefakt |
 
 ## Lokal arbeiten: echte Daten ohne Drive-Connector
