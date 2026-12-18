@@ -1,8 +1,10 @@
 # Cockpit-Umbau (Artefakt „Content-Kuration")
 
 **Stand 23.11.2026:** Punkte 1–3 umgesetzt (plus Marke „Redaktion" für den Parallelbetrieb).
-Offen: 4 (Kennzahlen), 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist) und
-6 (Infografik anfordern, seit 17.12.2026).
+Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist).
+**18.12.2026:** Punkt 6 (Infografik anfordern) umgesetzt, ohne die Vorschau aus der
+Spezifikation: Fehlt das PNG, sagt die Karte das nur. „PNG speichern" läuft über die
+Capability `downloads` (der Viewer erlaubt keine Download-Links).
 
 Gezielte Änderungen, keine Neufassung. **Vorher das Cockpit überall schließen**: Das Cockpit
 publiziert bei jedem Klick seine geladene Fassung neu. Ist es offen, während der Umbau
