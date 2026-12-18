@@ -1,0 +1,19 @@
+{
+  "typ": "ablauf",
+  "sprache": "en",
+  "kicker": "AI explained",
+  "titel": "How a vision model learns to spot a bad part",
+  "daten": {
+    "schritte": [
+      {"titel": "Collect", "text": "Photos of good and bad parts from the real line"},
+      {"titel": "Label", "text": "People mark the defects, like a trainee's checklist"},
+      {"titel": "Train", "text": "The model adjusts until its guesses match the labels"},
+      {"titel": "Test on new parts", "text": "Only parts it has never seen count"},
+      {"titel": "Watch for drift", "text": "New supplier, new light: accuracy drops quietly"}
+    ],
+    "hervorheben": 4
+  },
+  "quelle": "explainer, not a measurement",
+  "alt_text": "Five-step flow of how a vision model learns to detect defective parts: collect photos, label defects, train, test on unseen parts, and watch for drift when conditions change.",
+  "belege": []
+}

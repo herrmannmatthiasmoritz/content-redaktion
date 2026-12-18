@@ -1,0 +1,16 @@
+{
+  "typ": "kennzahl",
+  "sprache": "en",
+  "kicker": "Industrial AI in practice",
+  "titel": "Changeover time after vision-guided setup",
+  "daten": {
+    "wert": "−93 %",
+    "beschreibung": "less changeover time on one injection-moulding line",
+    "kontext": "Vendor figure, measured by the vendor at a single pilot site"
+  },
+  "quelle": "Example vendor, case study, March 2026",
+  "alt_text": "Infographic: a vendor case study reports 93 percent less changeover time on one injection-moulding line with vision-guided setup. The figure was measured by the vendor at one pilot site.",
+  "belege": [
+    {"zahl": "93 %", "quelle": "https://example.com/fallstudie", "fundstelle": "reduced changeover time by 93%"}
+  ]
+}

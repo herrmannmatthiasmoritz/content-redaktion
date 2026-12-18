@@ -6,6 +6,7 @@ impressionen:
 reaktionen: 
 kommentare: 
 reposts: 
+visual: nein
 ---
 
 Notizen:

@@ -5,10 +5,12 @@ Eingabe: ein JSON-Dokument (Datei oder stdin) mit
 {
   "karten":   [{"id", "thema", "typ", "status", "quellen": [url, ...]}],  # aus dem Cockpit-Zustand
   "posts":    [{"id", "typ", "draft": str, "veroeffentlicht": str}],   # aus 03-Veroeffentlicht
-  "kennzahlen": [{"id", "impressionen", "reaktionen", "kommentare", "reposts"}],
+  "kennzahlen": [{"id", "impressionen", "reaktionen", "kommentare", "reposts", "visual"}],
   "toene":    [{"id", "ton", "experiment": bool}]                      # aus LinkedIn-Experiment
 }
 `typ` ist der Fundtyp der Karte (optional, fehlt -> "ohne").
+`visual` (optional, "ja"/"nein" oder bool): Post mit Infografik. Ein Bild verändert die
+Wirkung stärker als der Ton, deshalb zählt der Ton-Vergleich die Posts mit Visual je Ton mit.
 Ausgabe: JSON mit Annahmequoten (je Thema, Quelle, Typ), Post-Tabelle, Wirkung je Typ
 und Ton-Vergleich.
 
@@ -115,7 +117,9 @@ def auswerten(daten: dict) -> dict:
         t = toene.get(p["id"], {})
         dist = nachschliff_distanz(p.get("draft", ""), p.get("veroeffentlicht", ""))
         er = engagement_rate(kennz[p["id"]]) if p["id"] in kennz else None
+        vis = kennz.get(p["id"], {}).get("visual")
         tabelle.append({"id": p["id"], "typ": p.get("typ") or "ohne", "ton": t.get("ton"), "experiment": bool(t.get("experiment")),
+                        "visual": vis is True or str(vis).strip().lower() == "ja",
                         "nachschliff_distanz": dist, "engagement_rate": er,
                         "verunreinigt": dist > VERUNREINIGT_AB})
 
@@ -124,6 +128,7 @@ def auswerten(daten: dict) -> dict:
         im = [z for z in tabelle if z["experiment"] and z["ton"] == ton]
         vergleich[ton] = {
             "posts": len(im),
+            "mit_visual": sum(z["visual"] for z in im),
             "durchgefallen_bei_matthias": sum(z["verunreinigt"] for z in im),
             "nachschliff_distanz": spanne([z["nachschliff_distanz"] for z in im]),
             "engagement_rate": spanne([z["engagement_rate"] for z in im
@@ -137,8 +142,15 @@ def auswerten(daten: dict) -> dict:
             je_typ[z["typ"]].append(z["engagement_rate"])
     wirkung_je_typ = {typ: spanne(w) for typ, w in sorted(je_typ.items())}
 
+    # Wirkung mit und ohne Infografik, Ton egal, Verunreinigte zählen mit (wie je Typ).
+    wirkung_je_visual = {
+        name: spanne([z["engagement_rate"] for z in tabelle
+                      if z["visual"] == wert and z["engagement_rate"] is not None])
+        for name, wert in (("mit", True), ("ohne", False))}
+
     return {"annahmequoten": annahmequoten(daten.get("karten", [])),
-            "posts": tabelle, "wirkung_je_typ": wirkung_je_typ, "ton_vergleich": vergleich}
+            "posts": tabelle, "wirkung_je_typ": wirkung_je_typ,
+            "wirkung_je_visual": wirkung_je_visual, "ton_vergleich": vergleich}
 
 
 def main() -> None:
