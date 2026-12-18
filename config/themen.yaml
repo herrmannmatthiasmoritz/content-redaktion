@@ -13,10 +13,11 @@ standard_zeitfenster:
   patent: 90 Tage
   debatte: 30 Tage
 
-# Parallelbetrieb mit den alten Recherche-Aufgaben (Phase 1). Solange true, hängt der
-# Redaktionslauf an jeden Dateinamen " (Redaktion)" an, damit alte und neue Karten im
-# Cockpit nebeneinander stehen. Auf false setzen, sobald die alten Aufgaben pausiert sind.
-parallelbetrieb: true
+# Parallelbetrieb mit den alten Recherche-Aufgaben (Phase 1) ist beendet: Die alten
+# Recherche-Aufgaben sind seit 17.12.2026 pausiert. Bei false legt der Redaktionslauf die
+# Dateien unter dem bisherigen Namen ohne Zusatz " (Redaktion)" ab, das Cockpit kennt ihn.
+# Nur wieder auf true setzen, falls die alten Aufgaben erneut parallel laufen.
+parallelbetrieb: false
 
 themen:
   - id: ai-usecases-fertigung
@@ -109,15 +110,13 @@ themen:
 
   # --- neu 27.11.2026 ---
 
-  # Beide Themen stehen bis zum 01.12.2026 auf `aktiv: false`. Grund: der `hinweis` unten
-  # ist eine Auflage an die Agenten, wird aber von runs/redaktionslauf.md Schritt 3 nicht
-  # mitgegeben und erreicht weder Rechercheur noch Redakteur. Solange das so ist, kann der
-  # Redakteur fuer EOS-Anmeldungen genau den Winkel schreiben, den der hinweis verbietet.
-  # Scharf schalten, sobald `hinweis` durchgereicht wird — siehe Protokoll des Laufs vom 30.11.
-
+  # Aktiv seit 17.12.2026. Bis dahin standen beide auf `aktiv: false`, weil der `hinweis`
+  # Rechercheur und Redakteur nicht erreichte. Jetzt reicht runs/redaktionslauf.md ihn in
+  # Schritt 3 und 4 wörtlich durch, beide Agenten führen ihn als harte Auflage, und
+  # tests/test_hinweis.py bricht, falls das wieder verloren geht.
 
   - id: patente-am-ai
-    aktiv: false
+    aktiv: true
     titel: Patente zu additiver Fertigung und AI in der Fertigung
     dateiname: Patente AM und AI-Fertigung
     zeitfenster:
@@ -134,7 +133,7 @@ themen:
       er kommentiert keine Schutzrechte seines Arbeitgebers.
 
   - id: ai-fuehrung
-    aktiv: false
+    aktiv: true
     titel: Was AI-Verantwortliche gerade beschäftigt (Head of AI, CAIO, AI-PM, AI Initiative Lead)
     dateiname: AI-Fuehrung Themen
     fokus: >-

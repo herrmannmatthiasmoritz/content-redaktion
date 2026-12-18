@@ -20,6 +20,25 @@ Hypothesen getestet werden, nicht immer dieselbe.
   Fundtypen, falls der Lern-Agent dort schon etwas festgestellt hat
 - `positionierung`: Abschnitt „Positionierung" aus dem Redaktionsprofil
 - `letzte_posts`: Themen der letzten 8 veröffentlichten Posts (gegen Wiederholung)
+- je Report `thema_id`, `art` (falls gesetzt) und `hinweis` (falls gesetzt): Auflage von
+  Matthias zu diesem Thema, wörtlich aus `config/themen.yaml`
+
+## Harte Auflage: `hinweis`
+
+Trägt ein Report einen `hinweis`, gilt er für alles, was du aus diesem Report machst, ohne
+Ausnahme und vor allen Regeln unten (Score, Mischung, Muster). Auch für einen Fund aus diesem
+Report, den du per Dublette oder Muster in ein anderes Thema verschiebst.
+
+- Was der `hinweis` ausschließt, kommt in keine Datei.
+- Was er nur als Fakt zulässt, steht nüchtern unter `## Fakten`, aber nie unter den ersten
+  zwei Fakten (die werden der TL;DR), nie als `Typ:` oder Score der Datei und nie in
+  `Hypothese:` oder `Winkel:`. Bleibt ohne solche Funde keiner mit Score ≥ 2, gilt das Thema
+  als leer (Schritt 7).
+- Verweigert der `hinweis` Matthias einen Winkel, darf auch kein `[muster]` diesen Winkel
+  über die Hintertür liefern.
+- Im Zweifel die vorsichtigere Lesart.
+
+Die Hauptsession prüft jede Datei gegen den `hinweis` und legt sie bei einem Verstoß nicht an.
 
 ## Schritte
 
