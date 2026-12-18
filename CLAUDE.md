@@ -3,7 +3,7 @@
 Multiagenten-System, das Matthias' LinkedIn-Pipeline betreibt: Recherche → Kuration (Mensch,
 im Cockpit-Artefakt) → Draft → Veröffentlichung (Mensch) → Lernen.
 
-Spezifikation: Projekt „AI - Agenten", Dokument `agent-02-content-redaktion-spec.md`.
+Spezifikation: [`docs/agent-02-content-redaktion-spec.md`](docs/agent-02-content-redaktion-spec.md).
 
 ## Architektur in einem Satz
 
