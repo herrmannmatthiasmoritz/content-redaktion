@@ -5,7 +5,7 @@ Multiagenten-System für Matthias' LinkedIn-Pipeline. Spezifikation:
 [`CLAUDE.md`](CLAUDE.md).
 
 ```
-Mo  Redaktionslauf   lern-agent → rechercheur ×5 (parallel) → redakteur → 01-Research
+Mo  Redaktionslauf   lern-agent → rechercheur ×7 (parallel) → redakteur → 01-Research
                      ↓
     Cockpit          Matthias: Nehmen / Weg / Draft anfordern
                      ↓
