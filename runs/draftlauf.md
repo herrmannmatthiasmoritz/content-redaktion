@@ -36,15 +36,25 @@ ohne diese Prüfung entstünde bei jedem Lauf ein neuer Draft.
    stil-A-Fassung existiert.
 5. Subagent **schreiber** (Karte, Stil, Sprache, Profil-Auszug = Abschnitte „Positionierung"
    und „Schreibregeln" aus der jüngsten Fassung in `00-System/profil/`).
-6. Subagent **kritiker** (Post, Beipackzettel, Quellen-URLs der Karte, Stil, Sprache,
-   Abschnitt „Schreibregeln" des Profils).
+6. **Erster Kommentar prüfen** (Code, kein Modell): Karte nach `/tmp/draft/<id>/karte.json`,
+   Kommentar nach `/tmp/draft/<id>/kommentar.txt`, dann
+   `python3 tools/kommentar.py pruefen --karte … --kommentar …`.
+   - Exit 2 → schreiber **einmal** nur für den Kommentar fragen, mit `fehler` = Fehlerliste
+     (Post und Beipackzettel bleiben). Immer noch Exit 2 → Notlösung
+     `python3 tools/kommentar.py bauen --karte … --sprache <sprache>` und im Beipackzettel
+     vermerken: „Erster Kommentar automatisch aus der Karte gebaut." Liefert auch das nichts
+     (Karte ohne URL), Abschnitt mit `—` ablegen und im Protokoll vermerken.
+   - Dasselbe nach jeder Überarbeitung durch den schreiber in Schritt 7.
+7. Subagent **kritiker** (Post, Beipackzettel, erster Kommentar, Quellen-URLs der Karte, Stil,
+   Sprache, Abschnitt „Schreibregeln" des Profils).
    - `freigabe: false` → schreiber **einmal** mit `kritik` = Mängelliste, danach kritiker erneut.
    - Immer noch keine Freigabe → Draft trotzdem ablegen, Frontmatter `kritik: maengel`,
      Mängel in den Beipackzettel (ohne Stilnennung). Matthias entscheidet.
-7. Ablegen:
-   - `02-Drafts/<id>-draft.md` nach `formate/draft-datei.md` (ohne Ton!)
+8. Ablegen:
+   - `02-Drafts/<id>-draft.md` nach `formate/draft-datei.md` (ohne Ton!), Abschnitt
+     `## Erster Kommentar` am Ende der Datei
    - `LinkedIn-Experiment/<id>-ton-<stempel>.md` mit Ton, Sprache, experiment, zuweisung_nr
-8. Erst wenn beides angelegt ist: `anforderung-<id>.md` in den Papierkorb (`trash_file`).
+9. Erst wenn beides angelegt ist: `anforderung-<id>.md` in den Papierkorb (`trash_file`).
    Wird das verweigert: liegen lassen (siehe „Schon erledigt?").
 
 Mehrere Anforderungen nacheinander abarbeiten, nicht parallel — die Zuweisungsnummer
@@ -65,7 +75,7 @@ Draft-Anforderungen dieses Laufs, damit ein im selben Lauf entstandener Draft sc
 
 1. Datei laden, JSON-Block parsen → `id`, `typ` (fehlt → `auto`), `wunsch`, `karte`.
 2. Text holen: jüngste `03-Veroeffentlicht/<id>-veroeffentlicht-*.md`, falls vorhanden,
-   sonst jüngste `02-Drafts/<id>-draft.md` (Post + Beipackzettel, `sprache` aus dem
+   sonst jüngste `02-Drafts/<id>-draft.md` (Post + Beipackzettel + erster Kommentar, `sprache` aus dem
    Frontmatter). Weder noch → Anforderung liegen lassen, Protokollzeile „wartet auf Draft".
 3. Subagent **grafiker** (post, beipack, karte, sprache, typ, wunsch). **Kein Ton, keine
    Stildatei** — das Bild hängt nie vom Ton ab, sonst verunreinigt es das Experiment.

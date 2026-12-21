@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
+import kommentar  # noqa: E402
 import metriken  # noqa: E402
 import ton_zuweisung  # noqa: E402
 
@@ -117,3 +118,42 @@ class Metriken(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+KARTE = {"sources": [
+    {"title": "Siemens AM workflow – Metal AM", "url": "https://www.metal-am.com/?p=119262"},
+    {"title": "Siemens Combines AI and AM – industrial-production.de",
+     "url": "https://www.industrial-production.de/ki/siemens.htm"},
+]}
+
+
+class ErsterKommentar(unittest.TestCase):
+    def test_gueltiger_kommentar(self):
+        text = ("Sources:\n- Siemens AM workflow (Metal AM): https://www.metal-am.com/?p=119262\n"
+                "- Siemens combines AI and AM (industrial-production.de): "
+                "https://www.industrial-production.de/ki/siemens.htm.")
+        r = kommentar.pruefen(text, KARTE)
+        self.assertTrue(r["ok"], r["fehler"])
+        self.assertEqual(len(r["urls"]), 2)
+
+    def test_erfundene_url(self):
+        r = kommentar.pruefen("Sources:\n- https://example.com/erfunden", KARTE)
+        self.assertFalse(r["ok"])
+        self.assertIn("https://example.com/erfunden", r["fehler"][0])
+
+    def test_markdown_link_und_platzhalter(self):
+        r = kommentar.pruefen("[Metal AM](https://www.metal-am.com/?p=119262)", KARTE)
+        self.assertFalse(r["ok"])
+        r = kommentar.pruefen("<Quellen-URL(s)>", KARTE)
+        self.assertFalse(r["ok"])
+
+    def test_leer_und_zu_lang(self):
+        self.assertFalse(kommentar.pruefen("", KARTE)["ok"])
+        lang = "https://www.metal-am.com/?p=119262 " + "x" * 1300
+        self.assertFalse(kommentar.pruefen(lang, KARTE)["ok"])
+
+    def test_bauen_aus_karte(self):
+        text = kommentar.bauen(KARTE, "de")
+        self.assertTrue(text.startswith("Quellen:"))
+        self.assertTrue(kommentar.pruefen(text, KARTE)["ok"])
+        self.assertEqual(kommentar.bauen({"sources": []}), "")

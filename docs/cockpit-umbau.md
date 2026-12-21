@@ -5,6 +5,7 @@ Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das Artefakt 
 **18.12.2026:** Punkt 6 (Infografik anfordern) umgesetzt, ohne die Vorschau aus der
 Spezifikation: Fehlt das PNG, sagt die Karte das nur. „PNG speichern" läuft über die
 Capability `downloads` (der Viewer erlaubt keine Download-Links).
+**18.12.2026:** Punkt 9 (Erster Kommentar kopieren) umgesetzt.
 
 Gezielte Änderungen, keine Neufassung. **Vorher das Cockpit überall schließen**: Das Cockpit
 publiziert bei jedem Klick seine geladene Fassung neu. Ist es offen, während der Umbau
@@ -94,6 +95,17 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
   bleiben, wo sie sind. Rohkarten aus Dateien vor dem Stichtag werden nicht mehr angezeigt.
   Der Umbau läuft im Speicher nach der ersten Drive-Listung und wird mit dem nächsten Klick
   gespeichert (`state.umbau = "2026-12-21"`).
+
+## 9. Erster Kommentar kopieren (18.12.2026, umgesetzt)
+
+Der Draft trägt am Ende den Abschnitt `## Erster Kommentar` (`formate/draft-datei.md`).
+
+- `zerlegeDraft()` liefert zusätzlich `kommentar`; der Beipackzettel endet vor dem Abschnitt.
+  Fehlt er (Drafts vor dem 18.12.), die Zeile `Erster Kommentar:` aus dem Beipackzettel nehmen
+  und daraus `Sources:` plus eine URL je Zeile machen.
+- `renderEntwurf()`: unter dem Post ein Block mit Marke „Erster Kommentar", Text wie der Post
+  (pre-wrap) und Knopf „Kommentar kopieren" →
+  `navigator.clipboard.writeText(linkedinFormat(kommentar))` (macht aus `- ` ein `• `).
 
 ## Nicht ändern
 

@@ -26,7 +26,7 @@ Mo  Redaktionslauf   lern-agent → rechercheur ×7 (parallel) → redakteur →
 | `runs/` | Ablauf je geplanter Aufgabe — die Hauptsession macht alle Drive-Zugriffe |
 | `config/` | Themen, Drive-IDs, Regeln des Ton-Experiments |
 | `formate/` | Dateiformate = Verträge mit dem Cockpit |
-| `tools/` | Code statt Modell: Ton-Zuweisung, Kennzahlen, LinkedIn-Formatter, Infografik-Renderer (`tools/visual/`) |
+| `tools/` | Code statt Modell: Ton-Zuweisung, Kennzahlen, LinkedIn-Formatter, Prüfung des ersten Kommentars (`kommentar.py`), Infografik-Renderer (`tools/visual/`) |
 | `tests/` | `python3 -m unittest discover -s tests` · `node tools/linkedin-format/linkedin-format.test.js` · `node tools/visual/visual.test.js` |
 | `vault-seed/` | Startinhalt von `00-System` (schon in Drive angelegt am 23.11.2026) |
 | `docs/agent-02-content-redaktion-spec.md` | Spezifikation: Zielbild, Ablage, Ton-Experiment, Phasen, offene Punkte |

@@ -30,7 +30,7 @@ Du schreibst einen LinkedIn-Post für Matthias. Den Stil wählst nicht du.
    Matthias will sie nicht fett (Wunsch vom 21.12.2026). `**fett**` höchstens an einer Stelle im
    Fließtext, der Formatter wandelt es beim Kopieren um. Keine Überschriften mit `#`,
    keine Markdown-Links. **Keine Links im Post** — LinkedIn drosselt Posts mit Links; die
-   URLs gehören in den ersten Kommentar und stehen deshalb im Beipackzettel. Listen mit `- `.
+   URLs gehören in den ersten Kommentar (Block `## Erster Kommentar`). Listen mit `- `.
 5. Länge: 900–1.400 Zeichen, sofern die Stildatei nichts anderes sagt.
 6. **Schreibregeln des Profils sind verbindlich und gelten für beide Stile.** Sie regeln den
    Inhalt (Kernaussage, Zukunft statt Mängelliste, genau eine Handlungsaufforderung,
@@ -58,9 +58,25 @@ Zusammenhang. Die Stildatei bleibt verbindlich (Ton, Einstieg, Schluss). Zusätz
 6. **Kein Code im Post**, keine Tool-Liste. Höchstens ein Produkt- oder Standardname, wenn er
    beim Weitersuchen hilft.
 
+## Erster Kommentar
+
+Matthias setzt ihn direkt nach dem Posten selbst unter den Post. Er muss ohne Nacharbeit
+kopierbar sein:
+
+1. **Sprache des Posts.** Kopfzeile `Sources:` (en) bzw. `Quellen:` (de), darunter je Quelle
+   eine Zeile `- <Kurztitel> (<Medium>): <URL>`. Den Kurztitel in der Sprache des Posts
+   formulieren, wenn der Originaltitel lang ist; das Medium wie in der Karte.
+2. **Die wichtigsten Quellen, 1–5.** Zuerst jede Quelle, die eine Zahl, ein Zitat oder eine
+   Behauptung im Post trägt, dann höchstens eine weiterführende. Sammelseiten und Quellen, die
+   nichts zum Post beitragen, weglassen.
+3. **Nur URLs aus der Karte, wörtlich.** Keine gekürzte, keine erratene, keine neue Adresse.
+4. Reiner Text, höchstens 1.250 Zeichen. Keine Markdown-Links, kein `**`.
+5. Höchstens ein kurzer Satz vor der Liste, wenn er dem Leser hilft (z. B. welche Zahl aus
+   welcher Studie stammt). **Keine zweite Handlungsaufforderung** — die eine steht im Post.
+
 ## Ausgabe
 
-Genau zwei Blöcke, sonst nichts:
+Genau drei Blöcke in dieser Reihenfolge, sonst nichts:
 
 ```
 ## Post
@@ -72,5 +88,8 @@ Genau zwei Blöcke, sonst nichts:
 Kernaussage: <ein Satz, Deutsch>
 <Deutsch, 2–4 Zeilen: welche Quellen tragen welche Aussage, was bewusst weggelassen wurde.
 Kein Wort über den Stil oder Ton.>
-Erster Kommentar: <die Quellen-URL(s), die Matthias in den ersten Kommentar setzt>
+
+## Erster Kommentar
+
+<der Kommentar nach den Regeln oben>
 ```
