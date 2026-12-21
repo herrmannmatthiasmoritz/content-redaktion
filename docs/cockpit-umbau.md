@@ -71,7 +71,8 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
 ## 7. Lesbarkeit und interne Weitergabe (21.12.2026, umgesetzt)
 
 - **Kompaktansicht:** Die Karte zeigt nur Thema, Typ-Marke, Score und den ersten Satz des
-  TL;DR. TL;DR und „Warum jetzt" vollständig hinter „Ganzen Text zeigen".
+  TL;DR, darunter offen „Warum jetzt" (Einordnung bleibt sichtbar, Wunsch Matthias). Der
+  ausführliche TL;DR steht hinter „Ganzen Befund zeigen".
 - **Für intern kopieren:** Knopf auf jeder Karte. Kopiert Thema, TL;DR (ohne `[typ]`-Marken)
   und Quellen als reinen Text, ohne Winkel und Hypothese. Gedacht für AM-Themen, die Matthias
   lieber intern teilt als auf LinkedIn.
