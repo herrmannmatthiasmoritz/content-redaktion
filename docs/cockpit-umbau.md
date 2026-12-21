@@ -100,3 +100,14 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
 - Den Ton eines Drafts **nie** anzeigen. Er steht ohnehin nicht im Draft.
 - Bestehende Dateinamen-Konventionen (`anforderung-`, `-draft.md`, `-veroeffentlicht-`,
   `visual-anforderung-`, `-visual-`).
+
+## 9. „AI verstehen“ nach Fortschritt (21.12.2026)
+
+- Keine automatische Lernkarte mehr am Montag (`nur_auf_anforderung: true` am Thema
+  `ai-lernstoff`, der Redaktionslauf überspringt es).
+- Auf jeder AI-verstehen-Karte (außer verworfen) steht der Knopf „Nächste Lernfrage
+  anfordern“. Er legt `02-Drafts/lernfrage-anforderung-<stempel>.md` an; solange die Datei
+  liegt, zeigt die Karte „Nächste Lernfrage angefordert“.
+- Der Draftlauf (12/19 Uhr) recherchiert die nächste offene Frage des Lernpfads
+  (`runs/draftlauf.md`, Schritt 4), legt `01-Research/<Datum> AI verstehen.md` ab und wirft
+  die Anforderung in den Papierkorb. Die neue Karte erscheint unter „Extern“.

@@ -54,6 +54,7 @@ themen:
 
   - id: ai-lernstoff
     aktiv: true
+    nur_auf_anforderung: true   # seit 21.12.2026: keine Montagskarte; Cockpit-Knopf „Nächste Lernfrage“ → Draftlauf Schritt 4
     art: lernstoff        # zeitlos statt Nachrichtenlage; Sonderregeln in rechercheur.md, redakteur.md, schreiber.md
     titel: AI verstehen — Zusammenhänge hinter LLMs und Agenten
     dateiname: AI verstehen
