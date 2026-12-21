@@ -1,8 +1,11 @@
 # Cockpit-Umbau (Artefakt „Content-Kuration")
 
-**Stand 18.12.2026:** Punkte 1–3, 6 und 7 umgesetzt (plus Marke „Redaktion" für den
-Parallelbetrieb). Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das
-Artefakt lesbar ist).
+**Stand 23.11.2026:** Punkte 1–3 umgesetzt (plus Marke „Redaktion" für den Parallelbetrieb).
+Offen: 4 (Kennzahlen) und 5 (Klick-Protokoll, nicht dringend, weil das Artefakt lesbar ist).
+**18.12.2026:** Punkt 6 (Infografik anfordern) umgesetzt, ohne die Vorschau aus der
+Spezifikation: Fehlt das PNG, sagt die Karte das nur. „PNG speichern" läuft über die
+Capability `downloads` (der Viewer erlaubt keine Download-Links).
+**18.12.2026:** Punkt 9 (Erster Kommentar kopieren) umgesetzt.
 
 Gezielte Änderungen, keine Neufassung. **Vorher das Cockpit überall schließen**: Das Cockpit
 publiziert bei jedem Klick seine geladene Fassung neu. Ist es offen, während der Umbau
@@ -68,7 +71,32 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
 - Kennzahlen-Eingabe (Punkt 4): Feld `visual` vorbelegen mit `ja`, wenn eine Infografik zu
   der id existiert; Matthias kann es auf `nein` setzen, wenn er sie nicht gepostet hat.
 
-## 7. Erster Kommentar kopieren (seit 18.12.2026)
+## 7. Lesbarkeit und interne Weitergabe (21.12.2026, umgesetzt)
+
+- **Kompaktansicht:** Die Karte zeigt nur Thema, Typ-Marke, Score und den ersten Satz des
+  TL;DR, darunter offen „Warum jetzt" (Einordnung bleibt sichtbar, Wunsch Matthias). Der
+  ausführliche TL;DR steht hinter „Ganzen Befund zeigen".
+- **Für intern kopieren:** Knopf auf jeder Karte. Kopiert Thema, TL;DR (ohne `[typ]`-Marken)
+  und Quellen als reinen Text, ohne Winkel und Hypothese. Gedacht für AM-Themen, die Matthias
+  lieber intern teilt als auf LinkedIn.
+- **Status `intern`** mit eigenem Tab „Intern": Karte ist erledigt, aber nicht für LinkedIn.
+  Kein Draft-Knopf.
+- **Headline ohne `**`:** Anzeige und „Für LinkedIn kopieren" entfernen `**` aus der ersten
+  Zeile, auch bei älteren Drafts.
+
+## 8. Ablauf vereinfacht (21.12.2026, umgesetzt)
+
+- Tab „Neu" heißt **„Extern"**. Dort fordert „Draft anfordern" (mit Sprachwahl EN/DE davor)
+  sofort den Draft an. Den Zwischenschritt und Tab „Ausgewählt" gibt es nicht mehr: Karten mit
+  Status `ausgewaehlt` stehen unter „Drafts", bis der Draft da ist.
+- **AM-Karten landen direkt unter „Intern"** (Dateiname/ID enthält „Additiv…" oder „Patente AM").
+  Aktionen dort: „Weg" oder „Nach Extern". Gilt auch für neue Rohkarten.
+- **Einmaliger Umbau:** Alle offenen Karten vor dem 01.12.2026 → `verworfen`; veröffentlichte
+  bleiben, wo sie sind. Rohkarten aus Dateien vor dem Stichtag werden nicht mehr angezeigt.
+  Der Umbau läuft im Speicher nach der ersten Drive-Listung und wird mit dem nächsten Klick
+  gespeichert (`state.umbau = "2026-12-21"`).
+
+## 9. Erster Kommentar kopieren (18.12.2026, umgesetzt)
 
 Der Draft trägt am Ende den Abschnitt `## Erster Kommentar` (`formate/draft-datei.md`).
 

@@ -28,7 +28,7 @@ quellen_geprueft: 3
 
 ## Post
 
-<Post-Text, ggf. mit **fett** für die erste Zeile>
+<Post-Text. Erste Zeile (Headline) ohne `**`; fett höchstens an einer Stelle im Fließtext>
 
 ## Beipackzettel
 
