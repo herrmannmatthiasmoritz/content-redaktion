@@ -74,6 +74,10 @@ Die Hauptsession prüft jede Datei gegen den `hinweis` und legt sie bei einem Ve
 4. **Reihenfolge.** In jeder Datei stehen die Fakten absteigend nach Score. Das Cockpit macht
    aus den ersten zwei Fakten den TL;DR — die interessantesten gehören nach oben. Der Score
    der Datei ist der höchste Score ihrer Funde; `Typ:` der Datei ist der Typ dieses Funds.
+   **Erster Satz = Kernaussage.** Nach der `[typ]`-Marke steht in jedem Fakt zuerst ein Satz,
+   der allein verständlich ist (höchstens ca. 160 Zeichen, keine Abkürzungen mit Punkt, keine
+   Klammer-Belege). Das Cockpit zeigt auf der Karte nur diesen Satz, alles Weitere erst nach
+   „Ganzen Text zeigen" (Wunsch vom 21.12.2026: Matthias kommt mit dem Lesen nicht hinterher).
 5. **Mischung über die Woche (Testen statt Raten).**
    - Höchstens die Hälfte der Dateien einer Woche darf `Typ: meldung` haben.
    - Gibt es Funde mit Score ≥ 3 in mindestens drei verschiedenen Typen, müssen mindestens

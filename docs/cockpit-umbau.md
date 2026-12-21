@@ -68,6 +68,18 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
 - Kennzahlen-Eingabe (Punkt 4): Feld `visual` vorbelegen mit `ja`, wenn eine Infografik zu
   der id existiert; Matthias kann es auf `nein` setzen, wenn er sie nicht gepostet hat.
 
+## 7. Lesbarkeit und interne Weitergabe (21.12.2026, umgesetzt)
+
+- **Kompaktansicht:** Die Karte zeigt nur Thema, Typ-Marke, Score und den ersten Satz des
+  TL;DR. TL;DR und „Warum jetzt" vollständig hinter „Ganzen Text zeigen".
+- **Für intern kopieren:** Knopf auf jeder Karte. Kopiert Thema, TL;DR (ohne `[typ]`-Marken)
+  und Quellen als reinen Text, ohne Winkel und Hypothese. Gedacht für AM-Themen, die Matthias
+  lieber intern teilt als auf LinkedIn.
+- **Status `intern`** mit eigenem Tab „Intern": Karte ist erledigt, aber nicht für LinkedIn.
+  Kein Draft-Knopf.
+- **Headline ohne `**`:** Anzeige und „Für LinkedIn kopieren" entfernen `**` aus der ersten
+  Zeile, auch bei älteren Drafts.
+
 ## Nicht ändern
 
 - Den Ton eines Drafts **nie** anzeigen. Er steht ohnehin nicht im Draft.
