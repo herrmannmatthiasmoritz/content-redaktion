@@ -7,6 +7,9 @@ Stempel für diesen Lauf: aktuelle UTC-Zeit als `YYYYMMDDTHHMMSS`, Datum als `YY
 
 1. `config/themen.yaml` lesen, nur `aktiv: true`. Je Thema auch das Feld `hinweis` merken,
    falls gesetzt: Es ist eine harte Auflage an Rechercheur und Redakteur (Schritt 3 und 4).
+   Themen mit `nur_auf_anforderung: true` (derzeit `ai-lernstoff`) **überspringen**: Sie
+   laufen nur, wenn Matthias im Cockpit eine Anforderung anlegt, und dann im Draftlauf
+   (Schritt 4 dort). Im Protokoll eine Zeile „übersprungen: nur auf Anforderung“.
 2. Jüngstes Redaktionsprofil aus `00-System/profil/` (höchster Stempel im Dateinamen).
 3. `00-System/quellen.md`.
 4. Kurationszustand aus dem Cockpit:
@@ -47,7 +50,7 @@ Profil-Auszug, `bereits_gesehen` dieses Themas, und `hinweis`, falls das Thema e
 **wörtlich** aus `config/themen.yaml`, nicht gekürzt oder umformuliert. Ohne `hinweis` das Feld
 weglassen.
 
-Themen mit `art: lernstoff` zusätzlich:
+Themen mit `art: lernstoff` zusätzlich (gilt auch für den Draftlauf, Schritt 4):
 - `art`, `zeitraum` und `lernpfad` aus `config/themen.yaml`
 - `material`: Inhalt aller Dateien im angegebenen Repo-Ordner (z. B. `config/lernstoff/`)
 - `bereits_gesehen` hier aus den letzten **12** Wochen statt 3, sonst wiederholt sich der

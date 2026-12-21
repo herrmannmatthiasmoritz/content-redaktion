@@ -4,15 +4,16 @@ Unbeaufsichtigt. Erst `CLAUDE.md` lesen. IDs aus `config/drive.yaml`.
 
 ## 0. Gibt es etwas zu tun?
 
-`02-Drafts` nach `anforderung-*.md`, `nachschliff-*.md` und `visual-anforderung-*.md`
-durchsuchen. (Achtung: `anforderung-*` trifft per Namensanfang nicht `visual-anforderung-*`,
+`02-Drafts` nach `anforderung-*.md`, `nachschliff-*.md`, `visual-anforderung-*.md` und
+`lernfrage-anforderung-*.md` durchsuchen. (Achtung: `anforderung-*` trifft per Namensanfang nicht `visual-anforderung-*`,
 aber eine Volltextsuche nach „anforderung" schon. Beide Arten getrennt behandeln.)
 Keine Treffer → eine Zeile `Draftlauf: nichts angefordert.` und Ende. Kein Protokoll.
 
 **Schon erledigt?** Eine Anforderung gilt als erledigt, wenn es in `02-Drafts` eine Datei
 `<id>-draft.md` gibt, deren `createdTime` jünger ist als die der Anforderung. Ebenso ein
 Nachschliff, wenn es eine `stil-A-matthias-*.md` gibt, die jünger ist, und eine
-Visual-Anforderung, wenn es eine `<id>-visual-*.md` gibt, die jünger ist. Erledigte Anforderungen
+Visual-Anforderung, wenn es eine `<id>-visual-*.md` gibt, die jünger ist, und eine
+Lernfrage-Anforderung, wenn es in `01-Research` eine `* AI verstehen*.md` gibt, die jünger ist. Erledigte Anforderungen
 nicht noch einmal bearbeiten. Nur in den Papierkorb legen; scheitert das, liegen lassen und
 im Protokoll vermerken. Grund: Das Verschieben in den Papierkorb kann verweigert werden, und
 ohne diese Prüfung entstünde bei jedem Lauf ein neuer Draft.
@@ -87,7 +88,26 @@ Draft-Anforderungen dieses Laufs, damit ein im selben Lauf entstandener Draft sc
 7. Erst wenn die `.md` angelegt ist: `visual-anforderung-<id>.md` in den Papierkorb. Wird das
    verweigert: liegen lassen (siehe „Schon erledigt?").
 
-## 4. Abschluss
+## 4. Je Lernfrage-Anforderung (`lernfrage-anforderung-<stempel>.md`)
+
+Seit 21.12.2026 folgt „AI verstehen" Matthias' Tempo: Er holt die nächste Frage des
+Lernpfads per Knopf im Cockpit. Mehrere offene Anforderungen = **eine** neue Lernkarte (die
+nächste Frage); alle offenen danach in den Papierkorb.
+
+1. Thema `ai-lernstoff` aus `config/themen.yaml` (`lernpfad`, `material`, `zeitraum`).
+2. `bereits_gesehen` = alle `# Recherche: AI verstehen: <Leitfrage>`-Zeilen in `01-Research`,
+   **ohne** Zeitgrenze (sonst kommt bei schnellem Tempo eine Frage doppelt).
+3. Sind alle Fragen des Lernpfads gesehen → keine Datei, Protokollzeile „Lernpfad durch",
+   Anforderungen in den Papierkorb. Matthias ergänzt dann `lernpfad`.
+4. Subagent **rechercheur** wie im Redaktionslauf (Schritt 3, Zusatz für `art: lernstoff`),
+   danach **redakteur** mit nur diesem Report (Sonderfall `art: lernstoff`). Prüfungen aus
+   Redaktionslauf Schritt 4 gelten genauso.
+5. Ablegen: `01-Research/<YYYY-MM-DD> AI verstehen.md`. Gibt es den Namen schon (z. B. vom
+   Montag oder ein zweiter Abruf am selben Tag), `… AI verstehen 2.md`, `… 3.md` usw. — das
+   Cockpit macht aus dem Dateinamen die Karten-id, derselbe Name darf nie zweimal vorkommen.
+6. Erst danach die Anforderung(en) in den Papierkorb.
+
+## 5. Abschluss
 
 - Protokoll `00-System/protokolle/draftlauf-<stempel>.md` — ohne Ton je id.
-- Eine Zeile: `Draftlauf: <n> Drafts, <m> mit Mängelvermerk, <v> Infografiken, <k> wartend.`
+- Eine Zeile: `Draftlauf: <n> Drafts, <m> mit Mängelvermerk, <v> Infografiken, <l> Lernkarten, <k> wartend.`
