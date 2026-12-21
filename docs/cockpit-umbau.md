@@ -81,6 +81,18 @@ Auf Karten, für die ein Draft existiert (Tab „Draft" und „Veröffentlicht")
 - **Headline ohne `**`:** Anzeige und „Für LinkedIn kopieren" entfernen `**` aus der ersten
   Zeile, auch bei älteren Drafts.
 
+## 8. Ablauf vereinfacht (21.12.2026, umgesetzt)
+
+- Tab „Neu" heißt **„Extern"**. Dort fordert „Draft anfordern" (mit Sprachwahl EN/DE davor)
+  sofort den Draft an. Den Zwischenschritt und Tab „Ausgewählt" gibt es nicht mehr: Karten mit
+  Status `ausgewaehlt` stehen unter „Drafts", bis der Draft da ist.
+- **AM-Karten landen direkt unter „Intern"** (Dateiname/ID enthält „Additiv…" oder „Patente AM").
+  Aktionen dort: „Weg" oder „Nach Extern". Gilt auch für neue Rohkarten.
+- **Einmaliger Umbau:** Alle offenen Karten vor dem 01.12.2026 → `verworfen`; veröffentlichte
+  bleiben, wo sie sind. Rohkarten aus Dateien vor dem Stichtag werden nicht mehr angezeigt.
+  Der Umbau läuft im Speicher nach der ersten Drive-Listung und wird mit dem nächsten Klick
+  gespeichert (`state.umbau = "2026-12-21"`).
+
 ## Nicht ändern
 
 - Den Ton eines Drafts **nie** anzeigen. Er steht ohnehin nicht im Draft.
